@@ -8,13 +8,13 @@ err() { echo "::error file=$1::$2"; bad=1; }
 while IFS= read -r f; do
   case "$f" in
     .github/lean/*) continue ;;
-    TetrationForum/Basics/*/*.lean|TetrationForum/Classics/*/*.lean|TetrationForum/NewMethods/*/*.lean) ;;
-    *) err "$f" "$f: put Lean files into a topic folder, for example TetrationForum/NewMethods/YourTopic/"; continue ;;
+    TetrationForum/Basics/*/*.lean|TetrationForum/Classics/*/*.lean|TetrationForum/ForumMethods/*/*.lean) ;;
+    *) err "$f" "$f: put Lean files into a topic folder, for example TetrationForum/ForumMethods/YourTopic/"; continue ;;
   esac
   head -n 10 "$f" | grep -qE '^Authors: *[^ ]' || err "$f" "$f: the line 'Authors: ...' is missing at the top. Copy the first lines of TetrationForum/Basics/Introduction/Tetration.lean"
   case "$f" in
-    TetrationForum/Basics/*) forbidden='Classics|NewMethods' ;;
-    TetrationForum/Classics/*) forbidden='NewMethods' ;;
+    TetrationForum/Basics/*) forbidden='Classics|ForumMethods' ;;
+    TetrationForum/Classics/*) forbidden='ForumMethods' ;;
     *) continue ;;
   esac
   ! grep -qE "^[a-z ]*import +(all +)?TetrationForum\.($forbidden)\b" "$f" || err "$f" "$f: must not import $forbidden, see the table 'Structure' in README.md"

@@ -17,7 +17,7 @@ also without knowing Lean or Git: see [CONTRIBUTING.md](CONTRIBUTING.md).
 |---|---|---|
 | [`Basics`](TetrationForum/Basics/README.md) | definitions and lemmas that several topics use | Mathlib |
 | [`Classics`](TetrationForum/Classics/README.md) | theorems from the refereed literature | Mathlib, `Basics` |
-| [`NewMethods`](TetrationForum/NewMethods/README.md) | methods and results from the forum | everything |
+| [`ForumMethods`](TetrationForum/ForumMethods/README.md) | methods and results from the forum | everything |
 
 Each of them contains one folder per topic. What counts is where the theorem comes from, not how good it is.
 
@@ -37,7 +37,7 @@ whether the statement says what was meant.
 
 None yet.
 
-### New methods
+### Forum methods
 
 None yet.
 

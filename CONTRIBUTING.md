@@ -9,7 +9,7 @@
 ## Four rules
 
 1. **One folder per topic.** Theorems from the refereed literature go to `TetrationForum/Classics/YourTopic/`, everything
-   else to `TetrationForum/NewMethods/YourTopic/`. If you are not sure, take `NewMethods`. The folder contains the Lean files and a
+   else to `TetrationForum/ForumMethods/YourTopic/`. If you are not sure, take `ForumMethods`. The folder contains the Lean files and a
    `README.md` that says what is proved and what is not. The easiest way is to copy
    [`TetrationForum/Basics/Introduction`](TetrationForum/Basics/Introduction). If the topic exists already, add your files there.
 2. **Describe each main theorem in words**, in a comment directly above it, so that it can be understood without knowing Lean.
@@ -26,7 +26,7 @@ GitHub checks automatically, and tells you what is missing:
 - everything compiles, without `sorry` and without additional axioms;
 - each Lean file names its authors at the top;
 - each topic has a `README.md` with the sections "What is proved" and "What is not proved", and is listed in the main README;
-- classics do not import new methods, and no name is used twice.
+- classics do not import forum methods, and no name is used twice.
 
 A person then reads the statements and definitions, not the proofs. If nobody finds the time within two weeks, the proof is
 accepted anyway, and the table says "not yet" under "Statement read by".
