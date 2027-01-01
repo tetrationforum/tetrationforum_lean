@@ -1,0 +1,92 @@
+# Checks the structure and the Lean proofs: everything compiles, no `sorry`, no additional axioms.
+#
+# After the first run Lean and Mathlib come from the cache, and Lake compiles only the files that
+# changed (or that import a changed file).
+name: Lean
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      fresh:
+        description: Compile all proofs again, without results of earlier runs
+        type: boolean
+        default: true
+
+# A newer commit replaces a run that is still going on.
+concurrency:
+  group: lean-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check the proofs
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Authors, README and table of results
+        run: bash .github/check-structure.sh
+
+      - name: Restore Lean and Mathlib
+        id: mathlib
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+          key: mathlib-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}
+
+      - name: Restore the proofs compiled earlier
+        if: ${{ !inputs.fresh }}
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}
+          restore-keys: |
+            proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+
+      - name: Install Lean and Mathlib
+        run: |
+          if [ ! -x ~/.elan/bin/lake ]; then
+            curl --retry 3 -sSfL https://elan.lean-lang.org/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+            sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          fi
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+
+      - name: Save Lean and Mathlib
+        if: steps.mathlib.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.elan
+            ~/.cache/mathlib
+          key: ${{ steps.mathlib.outputs.cache-primary-key }}
+
+      # Without warnings. The last step finds `sorry`.
+      - name: Compile the proofs
+        run: lake build --log-level=error
+
+      # also after an error, so that the next run compiles only what is missing
+      - name: Save the compiled proofs
+        if: ${{ !cancelled() && steps.mathlib.conclusion == 'success' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .lake/build
+          key: proofs-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: No sorry, no additional axioms
+        run: |
+          # all source files, so that a file that was not compiled is noticed
+          modules=$(git ls-files 'TetrationForum/*.lean' | sed 's/\.lean$//; s|/|.|g')
+          lake env lean --run .github/lean/Audit.lean $modules

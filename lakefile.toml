@@ -1,0 +1,15 @@
+name = "TetrationForum"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["TetrationForum"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+# Every file in TetrationForum is compiled. A new file or topic needs no change here.
+[[lean_lib]]
+name = "TetrationForum"
+globs = ["TetrationForum.+"]
