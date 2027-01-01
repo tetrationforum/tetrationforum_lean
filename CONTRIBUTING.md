@@ -10,12 +10,12 @@
 
 1. **One folder per topic.** Theorems from the refereed literature go to `TetrationForum/Classics/YourTopic/`, everything
    else to `TetrationForum/ForumMethods/YourTopic/`. If you are not sure, take `ForumMethods`. The folder contains the Lean files and a
-   `README.md` that says what is proved and what is not. The easiest way is to copy
+   `README.md`, a short overview that says what is proved and what is not, and links the PDF. The easiest way is to copy
    [`TetrationForum/Basics/Introduction`](TetrationForum/Basics/Introduction). If the topic exists already, add your files there.
 2. **Explain it for readers who do not know Lean.** Describe each main theorem in words, in a comment directly above it.
-   - `Classics`: name the publication. That is enough, because the proof can be read there.
-   - `ForumMethods`: normally add a readable proof in the folder `text` of the topic, as LaTeX, PDF or Markdown. An AI system may
-     write it. At the top it says which Lean theorems it describes, and whether a person has read it.
+   Normally there is also a classical proof, as in a paper, in the folder `text` of the topic: LaTeX source and PDF.
+   [This one](TetrationForum/Basics/Introduction/text/introduction.tex) is a template. An AI system may write it. At the top it
+   says which Lean theorems it describes, and whether a person has read it. For a classic also name the publication.
 3. **Name the people.** Add a row to the table in the [README](README.md): who found the theorem, with the publication if
    it is a classic, and who wrote the Lean proof. Your forum name is fine. If an AI system helped, say so.
 4. **Be able to explain your statement.** You do not have to explain every step of the proof, Lean has checked it.
@@ -31,7 +31,7 @@ GitHub checks automatically, and tells you what is missing:
 - each topic has a `README.md` with the sections "What is proved" and "What is not proved", and is listed in the main README;
 - classics do not import forum methods, and no name is used twice.
 
-If a forum method has no `text`, you only get a hint. It does not stop the pull request.
+If the text or its PDF is missing, you only get a hint. It does not stop the pull request.
 
 A person then reads the statements and definitions, not the proofs. If nobody finds the time within two weeks, the proof is
 accepted anyway, and the table says "not yet" under "Statement read by".

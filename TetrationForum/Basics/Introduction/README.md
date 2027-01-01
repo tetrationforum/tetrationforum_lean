@@ -4,6 +4,8 @@ Two short theorems from the wiki page
 [Introduction to Lean](https://tetrationforum.org/hyperops_wiki/index.php?title=Introduction_to_Lean).
 They show what a topic in this repository looks like. To start your own topic, copy this folder to `Classics` or `ForumMethods`.
 
+The proofs in classical form: [introduction.pdf](text/introduction.pdf) ([LaTeX](text/introduction.tex)).
+
 ## What is proved
 
 | Theorem | Content |

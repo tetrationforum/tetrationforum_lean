@@ -1,0 +1,48 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+\title{Two short theorems on tetration\\ and Abel functions}
+\author{Henryk Trappmann}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+
+\noindent\emph{Written by the AI system Claude. Not yet read by a person. The theorems are proved in Lean as}
+\lean{tet_lt_succ} \emph{and} \lean{abel_iterate} \emph{in the directory} \lean{TetrationForum/Basics/Introduction}.
+
+\bigskip
+This text is also a template: copy it and replace the content. Here $\N=\{0,1,2,\dots\}$.
+
+\section{Tetration for natural numbers}
+For $b,n\in\N$ let $b[4]0=1$ and $b[4](n+1)=b^{b[4]n}$.
+
+\begin{theorem}[\lean{tet_lt_succ}]
+  Let $b>1$. Then $b[4]n<b[4](n+1)$ for all $n\in\N$.
+\end{theorem}
+\begin{proof}
+  By induction on $n$. For $n=0$ the claim is $1<b^1$. If $b[4]n<b[4](n+1)$, then
+  \[ b[4](n+1)=b^{b[4]n}<b^{b[4](n+1)}=b[4](n+2), \]
+  because $m\mapsto b^m$ is strictly increasing for $b>1$.
+\end{proof}
+
+\section{Abel functions and iterates}
+Let $f^{[n]}$ be the $n$-th iterate of $f$, that is $f^{[0]}(x)=x$ and $f^{[n+1]}(x)=f(f^{[n]}(x))$.
+
+\begin{theorem}[\lean{abel_iterate}]
+  Let $X$ be a set, $f\colon X\to X$ and $\alpha\colon X\to\R$ with $\alpha(f(x))=\alpha(x)+1$ for all $x\in X$. Then
+  $\alpha(f^{[n]}(x))=\alpha(x)+n$ for all $x\in X$ and $n\in\N$.
+\end{theorem}
+\begin{proof}
+  By induction on $n$. The case $n=0$ is clear. If the claim holds for $n$, then
+  \[ \alpha(f^{[n+1]}(x))=\alpha(f(f^{[n]}(x)))=\alpha(f^{[n]}(x))+1=\alpha(x)+n+1. \qedhere \]
+\end{proof}
+
+\end{document}

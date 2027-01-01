@@ -19,7 +19,7 @@ also without knowing Lean or Git: see [CONTRIBUTING.md](CONTRIBUTING.md).
 | [`Classics`](TetrationForum/Classics/README.md) | theorems from the refereed literature | Mathlib, `Basics` |
 | [`ForumMethods`](TetrationForum/ForumMethods/README.md) | methods and results from the forum | everything |
 
-Each of them contains one folder per topic. What counts is where the theorem comes from, not how good it is.
+Each of them contains one folder per topic: the Lean files, a short README, and in `text` the proof in classical form (LaTeX and PDF). What counts is where the theorem comes from, not how good it is.
 
 ## Results and the people behind them
 
