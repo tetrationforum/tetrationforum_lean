@@ -12,7 +12,7 @@ The first example of the wiki page
 [Introduction to Lean](https://tetrationforum.org/hyperops_wiki/index.php?title=Introduction_to_Lean).
 -/
 
-namespace Introduction
+namespace TetrationForum.Introduction
 
 /-- `tet b n` is b[4]n for natural numbers: b[4]0 = 1 and b[4](n+1) = b^(b[4]n). -/
 def tet (b : ℕ) : ℕ → ℕ
@@ -26,4 +26,4 @@ theorem tet_lt_succ (b n : ℕ) (hb : 1 < b) :
   | zero => simpa [tet] using hb
   | succ n ih => exact Nat.pow_lt_pow_right hb ih
 
-end Introduction
+end TetrationForum.Introduction

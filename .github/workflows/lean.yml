@@ -32,8 +32,11 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Authors, README and table of results
-        run: bash .github/check-structure.sh
+      - name: README, people and table of entries
+        run: |
+          # to see whether an entry was renamed or removed
+          git fetch --depth=1 origin +refs/heads/main:refs/remotes/origin/main
+          python3 .github/check.py
 
       - name: Restore Lean and Mathlib
         id: mathlib

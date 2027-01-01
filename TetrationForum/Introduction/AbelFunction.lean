@@ -12,7 +12,7 @@ An example of the wiki page
 [Introduction to Lean](https://tetrationforum.org/hyperops_wiki/index.php?title=Introduction_to_Lean).
 -/
 
-namespace Introduction
+namespace TetrationForum.Introduction
 
 /-- If α(f(x)) = α(x) + 1 for all x, then α(fⁿ(x)) = α(x) + n, where fⁿ is the n-th iterate of f. -/
 theorem abel_iterate {X : Type*} (f : X → X) (α : X → ℝ)
@@ -25,4 +25,4 @@ theorem abel_iterate {X : Type*} (f : X → X) (α : X → ℝ)
     push_cast
     ring
 
-end Introduction
+end TetrationForum.Introduction

@@ -1,9 +1,12 @@
-# Introduction
+# Two short theorems on tetration and Abel functions
 
-Two short theorems from the wiki page
-[Introduction to Lean](https://tetrationforum.org/hyperops_wiki/index.php?title=Introduction_to_Lean).
-They show what a topic in this repository looks like. To start your own topic, copy this folder to `Classics` or `ForumMethods`.
+- **Theorem by:** well known
+- **Lean by:** Henryk Trappmann, with Claude (AI)
+- **Statement read by:** not yet
+- **Wiki:** [Introduction to Lean](https://tetrationforum.org/hyperops_wiki/index.php?title=Introduction_to_Lean)
+- **Forum:** –
 
+The examples of the wiki page. They show what an entry in this repository looks like. To start your own entry, copy this folder.
 The proofs in classical form: [introduction.pdf](text/introduction.pdf) ([LaTeX](text/introduction.tex)).
 
 ## What is proved
