@@ -5,8 +5,7 @@
 name: Lean
 
 on:
-  push:
-    branches: [main]
+  push: # on every branch, so that one can test without a pull request
   pull_request:
   workflow_dispatch:
     inputs:
