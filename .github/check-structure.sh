@@ -28,6 +28,10 @@ for d in TetrationForum/*/*/; do
     grep -qxF "## $h" "$r" || err "$r" "$r: the section '## $h' is missing"
   done
   grep -qF "]($r)" README.md || err README.md "README.md: add a row for ${d%/} to the table, with a link to $r"
+  case "$d" in TetrationForum/ForumMethods/*)
+    # only a hint
+    [ -n "$(ls "${d}text" 2>/dev/null)" ] || echo "::notice file=$r::${d%/}: a readable proof in the folder 'text' would help readers, see CONTRIBUTING.md" ;;
+  esac
 done
 
 [ $bad = 0 ] && echo 'Structure is fine.'
